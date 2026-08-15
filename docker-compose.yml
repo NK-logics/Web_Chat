@@ -1,0 +1,50 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: chat-with-website-backend:latest
+    container_name: chat-with-website-backend
+
+    env_file:
+      - ./backend/.env
+
+    environment:
+      USER_AGENT: "ChatWithWebsite/1.0"
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - fastembed-cache:/app/.cache/fastembed
+
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: chat-with-website-frontend:latest
+    container_name: chat-with-website-frontend
+
+    environment:
+      BACKEND_URL: http://backend:8000
+
+    ports:
+      - "8501:8501"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+volumes:
+  fastembed-cache:
