@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app.api.routes import health, ingest
+from app.api.routes import chat, health, ingest
 from app.core.config import get_settings
 from app.core.logging import configure_logging
 
@@ -41,6 +41,11 @@ def create_app() -> FastAPI:
 
     app.include_router(
     ingest.router,
+    prefix=settings.API_V1_PREFIX,
+    )
+
+    app.include_router(
+    chat.router,
     prefix=settings.API_V1_PREFIX,
     )
 
