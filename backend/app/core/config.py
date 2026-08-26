@@ -33,7 +33,7 @@ class Settings(BaseSettings):
 
     # --- LLM provider (Groq) ---
     GROQ_API_KEY: str = Field(default="", description="API key for Groq inference")
-    GROQ_MODEL: str = "llama-3.3-70b-versatile"
+    GROQ_MODEL: str = "openai/gpt-oss-120b"
     LLM_TEMPERATURE: float = 0.2
     LLM_MAX_TOKENS: int = 1024
 
